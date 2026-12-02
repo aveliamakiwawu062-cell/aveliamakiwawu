@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AVELIA Cantica Rahel Makiwawu — AI Personal Profile</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cormorant Garamond, Plus Jakarta Sans & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        burgundy: {
+                            950: '#1D040E',
+                            900: '#2E0716',
+                            850: '#3D0A1E',
+                            800: '#4A0E24',
+                            700: '#6B1333',
+                            600: '#8E1B45',
+                        },
+                        rosepink: {
+                            100: '#FCEEF3',
+                            200: '#F8E1E7',
+                            300: '#F4C2D7',
+                            400: '#E88AA8',
+                            500: '#DB5A84',
+                            glow: '#FF6B9D',
+                        },
+                        rosegold: {
+                            300: '#F3D5B5',
+                            400: '#E5B299',
+                            500: '#D4AF37',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"Space Grotesk"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Kustomisasi Scrollbar & Tema Dasar */
+        body {
+            background-color: #1D040E;
+            color: #F8E1E7;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1D040E;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #6B1333, #E88AA8);
+            border-radius: 9999px;
+        }
+
+        /* Glassmorphism Pink Burgundy */
+        .glass-burgundy {
+            background: rgba(61, 10, 30, 0.55);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(244, 194, 215, 0.18);
+            box-shadow: 0 20px 50px rgba(15, 2, 7, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        }
+
+        .glass-card-hover {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .glass-card-hover:hover {
+            transform: translateY(-6px);
+            border-color: rgba(232, 138, 168, 0.45);
+            box-shadow: 0 24px 60px rgba(219, 90, 132, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        /* Animasi Cincin Cahaya AI pada Foto Profil */
+        @keyframes spinSlow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        @keyframes spinReverse {
+            0% { transform: rotate(360deg); }
+            100% { transform: rotate(0deg); }
+        }
+        @keyframes pulseAura {
+            0%, 100% { transform: scale(1); opacity: 0.55; }
+            50% { transform: scale(1.08); opacity: 0.9; }
+        }
+
+        .ai-ring-outer {
+            animation: spinSlow 14s linear infinite;
+        }
+        .ai-ring-inner {
+            animation: spinReverse 9s linear infinite;
+        }
+        .ai-aura-glow {
+            animation: pulseAura 3.5s ease-in-out infinite;
+        }
+
+        /* Animasi Garis Pemindai Hologram AI (Aktif saat AI Mode dinyalakan) */
+        @keyframes scanLine {
+            0% { top: 0%; opacity: 0; }
+            15% { opacity: 1; }
+            85% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+        .ai-scanner-beam {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #FF6B9D, #FCEEF3, #FF6B9D, transparent);
+            box-shadow: 0 0 18px #FF6B9D, 0 0 30px #E88AA8;
+            animation: scanLine 2.8s ease-in-out infinite;
+            z-index: 25;
+            pointer-events: none;
+        }
+
+        /* Mode AI Hologram Aktif */
+        body.ai-mode-active .ai-reactive-border {
+            border-color: rgba(255, 107, 157, 0.65) !important;
+            box-shadow: 0 0 35px rgba(255, 107, 157, 0.25), inset 0 0 20px rgba(232, 138, 168, 0.12) !important;
+        }
+
+        /* Animasi Gelombang Suara AI Orb */
+        @keyframes soundWave {
+            0%, 100% { height: 6px; }
+            50% { height: 22px; }
+        }
+        .wave-bar {
+            width: 3px;
+            border-radius: 9999px;
+            background: linear-gradient(to top, #E88AA8, #FCEEF3);
+            animation: soundWave 1.1s ease-in-out infinite;
+        }
+        .wave-bar:nth-child(2) { animation-delay: 0.15s; }
+        .wave-bar:nth-child(3) { animation-delay: 0.3s; }
+        .wave-bar:nth-child(4) { animation-delay: 0.45s; }
+        .wave-bar:nth-child(5) { animation-delay: 0.2s; }
+
+        /* Gradien Teks Mewah */
+        .text-gradient-pink {
+            background: linear-gradient(135deg, #FCEEF3 0%, #F4C2D7 45%, #E88AA8 85%, #D4AF37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Grid Latar Belakang Futuristik */
+        .bg-cyber-grid {
+            background-size: 44px 44px;
+            background-image: 
+                linear-gradient(to right, rgba(244, 194, 215, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(244, 194, 215, 0.04) 1px, transparent 1px);
+        }
+    </style>
+</head>
+<body class="bg-cyber-grid min-h-screen relative selection:bg-rosepink-500 selection:text-white">
+
+    <!-- Canvas Partikel Neural Network AI (Latar Belakang Interaktif) -->
+    <canvas id="aiNeuralCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Cahaya Ambient Pink Burgundy -->
+    <div class="fixed top-[-12%] left-[-8%] w-[45vw] h-[45vw] rounded-full bg-burgundy-700/35 blur-[130px] pointer-events-none z-0"></div>
+    <div class="fixed bottom-[-15%] right-[-10%] w-[50vw] h-[50vw] rounded-full bg-rosepink-500/20 blur-[140px] pointer-events-none z-0"></div>
+
+    <!-- Notifikasi Toast Pengganti Alert -->
+    <div id="toastNotification" class="fixed top-20 right-4 sm:right-8 z-50 transform translate-x-[150%] transition-transform duration-500 ease-out max-w-sm">
+        <div class="glass-burgundy rounded-2xl p-4 flex items-center gap-3 border border-rosepink-400/50 shadow-2xl">
+            <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-burgundy-700 to-rosepink-500 flex items-center justify-center shrink-0">
+                <i id="toastIcon" class="fa-solid fa-sparkles text-white text-sm"></i>
+            </div>
+            <div>
+                <p id="toastTitle" class="text-xs font-mono uppercase tracking-wider text-rosepink-300">Sistem AI</p>
+                <p id="toastMessage" class="text-sm text-rosepink-100 font-medium">Pesan notifikasi</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigasi Atas Glassmorphism -->
+    <header class="sticky top-0 z-40 px-4 sm:px-8 pt-4">
+        <nav class="max-w-6xl mx-auto glass-burgundy rounded-full px-5 sm:px-8 py-3 flex items-center justify-between ai-reactive-border transition-all duration-300">
+            <!-- Brand / Inisial -->
+            <a href="#beranda" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-burgundy-700 via-rosepink-500 to-rosegold-400 p-[2px] shadow-lg group-hover:scale-105 transition-transform">
+                    <div class="w-full h-full rounded-full bg-burgundy-950 flex items-center justify-center">
+                        <span class="font-serif font-bold text-lg text-rosepink-200">AC</span>
+                    </div>
+                </div>
+                <div class="hidden sm:block">
+                    <span class="font-serif font-bold text-lg tracking-wide text-rosepink-100 block leading-none">AVELIA</span>
+                    <span class="text-[10px] font-mono tracking-[0.2em] text-rosepink-400 uppercase">AI Persona v2.6</span>
+                </div>
+            </a>
+
+            <!-- Menu Navigasi -->
+            <div class="hidden md:flex items-center gap-7 text-sm font-medium text-rosepink-200/85">
+                <a href="#beranda" class="hover:text-rosepink-300 transition-colors">Beranda</a>
+                <a href="#biodata" class="hover:text-rosepink-300 transition-colors">Biodata</a>
+                <a href="#tentang" class="hover:text-rosepink-300 transition-colors">Tentang Saya</a>
+                <a href="#minat" class="hover:text-rosepink-300 transition-colors">Minat & Karakter</a>
+            </div>
+
+            <!-- Tombol Switch AI Mode -->
+            <div class="flex items-center gap-3">
+                <button id="toggleAiModeBtn" onclick="toggleAIMode()" class="relative group overflow-hidden rounded-full px-4 py-2 text-xs sm:text-sm font-mono font-semibold tracking-wide flex items-center gap-2.5 bg-gradient-to-r from-burgundy-700 via-burgundy-600 to-rosepink-500 text-white border border-rosepink-300/40 shadow-[0_0_20px_rgba(232,138,168,0.35)] hover:shadow-[0_0_30px_rgba(255,107,157,0.65)] transition-all cursor-pointer">
+                    <span class="relative flex h-2.5 w-2.5">
+                        <span id="aiPingDot" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rosepink-200 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-white"></span>
+                    </span>
+                    <span id="aiModeLabel">AI MODE: AKTIF</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-8 pt-8 pb-24 space-y-20">
+
+        <!-- HERO SECTION: Foto Profil Depan & Identitas AI -->
+        <section id="beranda" class="pt-4 sm:pt-8">
+            <div class="glass-burgundy rounded-[2.25rem] p-6 sm:p-10 lg:p-12 relative overflow-hidden ai-reactive-border transition-all duration-500">
+                <!-- Garis Pemindai AI (Tampil saat AI Mode Aktif) -->
+                <div id="heroScannerBeam" class="ai-scanner-beam"></div>
+
+                <!-- Dekorasi Sudut AI -->
+                <div class="hidden sm:flex items-center justify-between text-[11px] font-mono text-rosepink-300/70 mb-8 pb-4 border-b border-rosepink-300/15">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-microchip text-rosepink-400"></i>
+                        <span>NEURAL IDENTITY INTERFACE // KOTAMOBAGU_NODE</span>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <span id="aiStatusText" class="text-rosepink-300">● SINKRONISASI AI OPTIMAL</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-burgundy-800/90 border border-rosepink-400/30 text-rosegold-300">PINK BURGUNDY EDITION</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    
+                    <!-- Kolom Kiri: Bingkai Foto Profil Depan + Fitur Ganti Foto -->
+                    <div class="lg:col-span-5 flex flex-col items-center justify-center">
+                        <div class="relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center group">
+                            
+                            <!-- Aura Cahaya Berdenyut -->
+                            <div class="absolute inset-2 rounded-full bg-gradient-to-tr from-burgundy-600 via-rosepink-500 to-rosegold-400 blur-xl ai-aura-glow"></div>
+                            
+                            <!-- Cincin AI Berputar Luar -->
+                            <svg class="absolute inset-0 w-full h-full ai-ring-outer pointer-events-none" viewBox="0 0 200 200">
+                                <defs>
+                                    <linearGradient id="ringGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#FF6B9D" stop-opacity="0.95"/>
+                                        <stop offset="50%" stop-color="#D4AF37" stop-opacity="0.6"/>
+                                        <stop offset="100%" stop-color="#6B1333" stop-opacity="0.1"/>
+                                    </linearGradient>
+                                </defs>
+                                <circle cx="100" cy="100" r="95" fill="none" stroke="url(#ringGrad1)" stroke-width="2" stroke-dasharray="45 18 12 18" stroke-linecap="round"/>
+                            </svg>
+
+                            <!-- Cincin AI Berputar Dalam -->
+                            <svg class="absolute inset-3 w-[calc(100%-24px)] h-[calc(100%-24px)] ai-ring-inner pointer-events-none" viewBox="0 0 200 200">
+                                <circle cx="100" cy="100" r="92" fill="none" stroke="#F4C2D7" stroke-opacity="0.4" stroke-width="1.2" stroke-dasharray="8 12"/>
+                            </svg>
+
+                            <!-- Wadah Foto Profil Utama -->
+                            <div class="relative w-52 h-52 sm:w-60 sm:h-60 rounded-full p-1.5 bg-gradient-to-b from-rosepink-300 via-rosepink-500 to-burgundy-800 shadow-2xl z-10">
+                                <div class="w-full h-full rounded-full overflow-hidden bg-burgundy-900 relative">
+                                    <!-- Foto Profil (Bisa langsung diganti oleh pengguna dari perangkat) -->
+                                    <img 
+                                        id="profilePhotoImg"
+                                        src="" 
+                                        onerror="this.onerror=null; this.src='https://placehold.co/600x600/4A0E24/F8E1E7?text=AVELIA';"
+                                        alt="Foto Profil AVELIA Cantica Rahel Makiwawu" 
+                                        class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                                    />
+                                    
+                                    <!-- Overlay Hover Cepat untuk Ganti Foto -->
+                                    <label for="photoUploadInput" class="absolute inset-0 bg-burgundy-950/65 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center cursor-pointer text-center p-4">
+                                        <i class="fa-solid fa-camera-retro text-2xl text-rosepink-300 mb-1.5"></i>
+                                        <span class="text-xs font-semibold text-white">Klik untuk Pasang Foto Anda</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Lencana AI Terverifikasi di Bawah Bingkai -->
+                            <div class="absolute -bottom-2 z-20 glass-burgundy px-4 py-1.5 rounded-full border border-rosepink-300/40 flex items-center gap-2 shadow-lg">
+                                <span class="w-2 h-2 rounded-full bg-rosepink-glow animate-pulse"></span>
+                                <span class="text-xs font-mono font-semibold text-rosepink-100 tracking-wider">AVELIA.AI</span>
+                            </div>
+                        </div>
+
+                        <!-- Tombol Interaktif Unggah Foto Profil Sendiri -->
+                        <div class="mt-6 flex flex-col items-center gap-2">
+                            <input type="file" id="photoUploadInput" accept="image/*" class="hidden" onchange="handleProfilePhotoUpload(event)">
+                            <button onclick="document.getElementById('photoUploadInput').click()" class="px-5 py-2.5 rounded-full bg-burgundy-800/90 hover:bg-burgundy-700 text-rosepink-200 hover:text-white text-xs sm:text-sm font-medium border border-rosepink-400/35 hover:border-rosepink-300 transition-all flex items-center gap-2 shadow-md cursor-pointer">
+                                <i class="fa-solid fa-image text-rosepink-400"></i>
+                                <span>Ganti Foto Profil Saya</span>
+                            </button>
+                            <span class="text-[11px] text-rosepink-300/65">Pilih foto terbaik dari galeri/perangkat Anda</span>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Kanan: Nama Lengkap, Typing Animation AI, & Ringkasan -->
+                    <div class="lg:col-span-7 text-center lg:text-left space-y-5">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-burgundy-800/80 border border-rosepink-400/30 text-rosepink-300 text-xs font-mono tracking-wider">
+                            <i class="fa-solid fa-wand-magic-sparkles text-rosegold-300"></i>
+                            <span>PROFIL DIGITAL PRIBADI</span>
+                        </div>
+
+                        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight">
+                            <span class="text-gradient-pink block">AVELIA</span>
+                            <span class="text-rosepink-100 text-3xl sm:text-4xl lg:text-[2.65rem] font-semibold">Cantica Rahel Makiwawu</span>
+                        </h1>
+
+                        <!-- Efek Ketikan Otomatis AI (Typing Animation) -->
+                        <div class="glass-burgundy rounded-2xl px-4 py-3 border border-rosepink-400/25 inline-flex items-center gap-3 max-w-full">
+                            <div class="flex items-end gap-1 h-5 shrink-0" aria-hidden="true">
+                                <span class="wave-bar"></span>
+                                <span class="wave-bar"></span>
+                                <span class="wave-bar"></span>
+                                <span class="wave-bar"></span>
+                            </div>
+                            <p class="font-mono text-xs sm:text-sm text-rosepink-200 text-left">
+                                <span class="text-rosepink-400 font-semibold">AI_Stream &gt;</span> 
+                                <span id="aiTypingText"></span><span class="animate-pulse text-rosepink-glow font-bold">|</span>
+                            </p>
+                        </div>
+
+                        <p class="text-rosepink-200/85 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                            Selamat datang di ruang digital pribadi saya. Perpaduan estetika elegan <span class="text-rosepink-300 font-semibold">Pink Burgundy</span> dan teknologi interaktif modern yang merepresentasikan identitas, semangat muda, serta langkah kreatif saya dari Kotamobagu.
+                        </p>
+
+                        <!-- Info Singkat Lokasi & Tanggal Lahir -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 max-w-xl mx-auto lg:mx-0">
+                            <div class="flex items-center gap-3 bg-burgundy-900/70 border border-rosepink-300/15 rounded-2xl p-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-burgundy-700/80 flex items-center justify-center text-rosepink-300 shrink-0">
+                                    <i class="fa-solid fa-cake-candles"></i>
+                                </div>
+                                <div class="text-left">
+                                    <p class="text-[11px] uppercase tracking-wider text-rosepink-400 font-mono">Kelahiran</p>
+                                    <p class="text-xs sm:text-sm font-semibold text-rosepink-100">Kotamobagu, 07 Juli 2008</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-3 bg-burgundy-900/70 border border-rosepink-300/15 rounded-2xl p-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-burgundy-700/80 flex items-center justify-center text-rosepink-300 shrink-0">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div class="text-left">
+                                    <p class="text-[11px] uppercase tracking-wider text-rosepink-400 font-mono">Domisili</p>
+                                    <p class="text-xs sm:text-sm font-semibold text-rosepink-100">Santana, Kotamobagu Barat</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tombol Aksi Utama -->
+                        <div class="pt-3 flex flex-wrap items-center justify-center lg:justify-start gap-4">
+                            <a href="#biodata" class="px-6 py-3 rounded-full bg-gradient-to-r from-burgundy-700 via-rosepink-500 to-rosepink-400 text-white font-semibold text-sm shadow-[0_10px_25px_rgba(219,90,132,0.4)] hover:scale-[1.03] transition-transform flex items-center gap-2">
+                                <span>Lihat Biodata Lengkap</span>
+                                <i class="fa-solid fa-arrow-down text-xs"></i>
+                            </a>
+                            <button onclick="openAiAssistant()" class="px-6 py-3 rounded-full glass-burgundy hover:bg-burgundy-800/80 text-rosepink-100 font-semibold text-sm border border-rosepink-300/35 transition-all flex items-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-robot text-rosepink-400"></i>
+                                <span>Tanya Asisten AI Avelia</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION BIODATA PRIBADI LENGKAP -->
+        <section id="biodata" class="space-y-8">
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <span class="text-xs font-mono uppercase tracking-[0.25em] text-rosepink-400">01 // DATA IDENTITAS</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-gradient-pink">Biodata Pribadi</h2>
+                <p class="text-sm text-rosepink-200/75">Informasi resmi dan terverifikasi dalam tampilan antarmuka elegan.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Kartu 1: Nama Lengkap -->
+                <div class="glass-burgundy glass-card-hover rounded-3xl p-6 ai-reactive-border relative overflow-hidden">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-burgundy-700 to-rosepink-500/80 flex items-center justify-center text-white text-lg mb-4 shadow-lg">
+                        <i class="fa-solid fa-id-card-clip"></i>
+                    </div>
+                    <p class="text-xs font-mono uppercase tracking-wider text-rosepink-400 mb-1">Nama Lengkap</p>
+                    <h3 class="text-base sm:text-lg font-bold text-rosepink-100 leading-snug">AVELIA Cantica Rahel Makiwawu</h3>
+                    <div class="mt-4 pt-3 border-t border-rosepink-300/10 flex items-center justify-between text-[11px] font-mono text-rosepink-300/70">
+                        <span>STATUS: AKTIF</span>
+                        <i class="fa-solid fa-circle-check text-rosepink-400"></i>
+                    </div>
+                </div>
+
+                <!-- Kartu 2: Tempat & Tanggal Lahir -->
+                <div class="glass-burgundy glass-card-hover rounded-3xl p-6 ai-reactive-border relative overflow-hidden">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-burgundy-700 to-rosepink-500/80 flex items-center justify-center text-white text-lg mb-4 shadow-lg">
+                        <i class="fa-solid fa-calendar-day"></i>
+                    </div>
+                    <p class="text-xs font-mono uppercase tracking-wider text-rosepink-400 mb-1">Tempat, Tanggal Lahir</p>
+                    <h3 class="text-base sm:text-lg font-bold text-rosepink-100 leading-snug">Kotamobagu, 07 Juli 2008</h3>
+                    <div class="mt-4 pt-3 border-t border-rosepink-300/10 flex items-center justify-between text-[11px] font-mono text-rosepink-300/70">
+                        <span>ZODIAK: CANCER ♋</span>
+                        <span id="autoAgeBadge" class="text-rosegold-300 font-semibold">18 Tahun</span>
+                    </div>
+                </div>
+
+                <!-- Kartu 3: Alamat Lengkap -->
+                <div class="glass-burgundy glass-card-hover rounded-3xl p-6 ai-reactive-border relative overflow-hidden">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-burgundy-700 to-rosepink-500/80 flex items-center justify-center text-white text-lg mb-4 shadow-lg">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                    </div>
+                    <p class="text-xs font-mono uppercase tracking-wider text-rosepink-400 mb-1">Alamat Domisili</p>
+                    <h3 class="text-base sm:text-lg font-bold text-rosepink-100 leading-snug">Santana, Kotamobagu Barat</h3>
+                    <div class="mt-4 pt-3 border-t border-rosepink-300/10 flex items-center justify-between text-[11px] font-mono text-rosepink-300/70">
+                        <span>SULAWESI UTARA</span>
+                        <span>IDN</span>
+                    </div>
+                </div>
+
+                <!-- Kartu 4: Salin Biodata Cepat -->
+                <div class="glass-burgundy glass-card-hover rounded-3xl p-6 ai-reactive-border flex flex-col justify-between bg-gradient-to-br from-burgundy-800/80 to-burgundy-950/90">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-rosegold-400/20 border border-rosegold-400/40 flex items-center justify-center text-rosegold-300 text-lg mb-4">
+                            <i class="fa-solid fa-share-nodes"></i>
+                        </div>
+                        <p class="text-xs font-mono uppercase tracking-wider text-rosegold-300 mb-1">Kartu Digital</p>
+                        <h3 class="text-base font-bold text-rosepink-100">Bagikan Info Profil</h3>
+                        <p class="text-xs text-rosepink-200/70 mt-1">Salin ringkasan biodata Avelia dalam satu klik.</p>
+                    </div>
+                    <button onclick="copyBiodata()" class="mt-4 w-full py-2.5 px-4 rounded-xl bg-rosepink-500/25 hover:bg-rosepink-500/40 border border-rosepink-300/35 text-xs font-semibold text-rosepink-100 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-regular fa-copy"></i>
+                        <span>Salin Biodata</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION TENTANG SAYA & ANALISIS AI -->
+        <section id="tentang" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            <!-- Tentang Saya -->
+            <div class="lg:col-span-7 glass-burgundy rounded-3xl p-7 sm:p-9 ai-reactive-border flex flex-col justify-between">
+                <div class="space-y-4">
+                    <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-rosepink-400">
+                        <i class="fa-solid fa-feather-pointed"></i>
+                        <span>02 // TENTANG SAYA</span>
+                    </div>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-rosepink-100">
+                        Keanggunan Klasik dalam Sentuhan Era Digital
+                    </h2>
+                    <p class="text-rosepink-200/85 text-sm sm:text-base leading-relaxed">
+                        Halo! Saya <strong class="text-rosepink-300">AVELIA Cantica Rahel Makiwawu</strong>, lahir di Kotamobagu pada tanggal 07 Juli 2008 dan menetap di Santana, Kotamobagu Barat. Sebagai bagian dari generasi muda yang tumbuh bersama pesatnya perkembangan teknologi, saya menyukai perpaduan antara estetika visual yang lembut dan inovasi modern.
+                    </p>
+                    <p class="text-rosepink-200/80 text-sm sm:text-base leading-relaxed">
+                        Website profil ini dirancang dengan nuansa warna favorit <span class="text-rosepink-300 font-medium">Pink Burgundy</span> yang melambangkan kehangatan, kepercayaan diri, ketegasan karakter, sekaligus sisi kreatif yang terus berkembang setiap hari.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-3 gap-3 mt-8 pt-6 border-t border-rosepink-300/15 text-center">
+                    <div>
+                        <p class="font-serif text-2xl sm:text-3xl font-bold text-gradient-pink">07</p>
+                        <p class="text-[11px] font-mono text-rosepink-300/75 uppercase">Tanggal Lahir</p>
+                    </div>
+                    <div>
+                        <p class="font-serif text-2xl sm:text-3xl font-bold text-gradient-pink">Juli</p>
+                        <p class="text-[11px] font-mono text-rosepink-300/75 uppercase">Bulan Kelahiran</p>
+                    </div>
+                    <div>
+                        <p class="font-serif text-2xl sm:text-3xl font-bold text-gradient-pink">2008</p>
+                        <p class="text-[11px] font-mono text-rosepink-300/75 uppercase">Tahun Lahir</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel AI Persona Matrix -->
+            <div class="lg:col-span-5 glass-burgundy rounded-3xl p-7 sm:p-9 ai-reactive-border relative overflow-hidden flex flex-col justify-between">
+                <div class="space-y-5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-mono uppercase tracking-widest text-rosepink-400">
+                            <i class="fa-solid fa-brain mr-1.5"></i>AI PERSONA MATRIX
+                        </span>
+                        <span class="px-2.5 py-1 rounded-full bg-rosepink-500/20 border border-rosepink-400/30 text-[10px] font-mono text-rosepink-200">
+                            LIVE METRICS
+                        </span>
+                    </div>
+
+                    <h3 class="font-serif text-2xl sm:text-3xl font-bold text-rosepink-100">
+                        Spektrum Karakter & Energi
+                    </h3>
+
+                    <!-- Progress Bar Animasi AI -->
+                    <div class="space-y-4 pt-2">
+                        <div>
+                            <div class="flex justify-between text-xs font-medium mb-1.5">
+                                <span class="text-rosepink-200">Kreativitas & Estetika Visual</span>
+                                <span class="font-mono text-rosepink-300">96%</span>
+                            </div>
+                            <div class="w-full h-2.5 rounded-full bg-burgundy-950/90 overflow-hidden p-0.5 border border-rosepink-300/15">
+                                <div class="h-full rounded-full bg-gradient-to-r from-burgundy-600 via-rosepink-500 to-rosepink-300" style="width: 96%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-medium mb-1.5">
+                                <span class="text-rosepink-200">Adaptasi Teknologi & AI</span>
+                                <span class="font-mono text-rosepink-300">92%</span>
+                            </div>
+                            <div class="w-full h-2.5 rounded-full bg-burgundy-950/90 overflow-hidden p-0.5 border border-rosepink-300/15">
+                                <div class="h-full rounded-full bg-gradient-to-r from-burgundy-600 via-rosepink-500 to-rosegold-300" style="width: 92%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-medium mb-1.5">
+                                <span class="text-rosepink-200">Komunikasi & Empati Sosial</span>
+                                <span class="font-mono text-rosepink-300">94%</span>
+                            </div>
+                            <div class="w-full h-2.5 rounded-full bg-burgundy-950/90 overflow-hidden p-0.5 border border-rosepink-300/15">
+                                <div class="h-full rounded-full bg-gradient-to-r from-burgundy-600 via-rosepink-500 to-rosepink-300" style="width: 94%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-medium mb-1.5">
+                                <span class="text-rosepink-200">Semangat Belajar & Eksplorasi</span>
+                                <span class="font-mono text-rosepink-300">98%</span>
+                            </div>
+                            <div class="w-full h-2.5 rounded-full bg-burgundy-950/90 overflow-hidden p-0.5 border border-rosepink-300/15">
+                                <div class="h-full rounded-full bg-gradient-to-r from-burgundy-600 via-rosepink-500 to-rosegold-300" style="width: 98%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 p-4 rounded-2xl bg-burgundy-950/75 border border-rosepink-400/20 flex items-center gap-3">
+                    <i class="fa-solid fa-sparkles text-rosegold-300 text-lg"></i>
+                    <p class="text-xs text-rosepink-200/80 leading-relaxed">
+                        <strong class="text-rosepink-200">Catatan AI:</strong> Profil dikalibrasi dengan harmoni warna <span class="text-rosepink-300">Deep Burgundy (#4A0E24)</span> dan <span class="text-rosepink-300">Soft Rose (#F4C2D7)</span>.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION MINAT & HOBI -->
+        <section id="minat" class="space-y-8">
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <span class="text-xs font-mono uppercase tracking-[0.25em] text-rosepink-400">03 // EKSPLORASI & MINAT</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-gradient-pink">Hal yang Saya Sukai</h2>
+                <p class="text-sm text-rosepink-200/75">Aktivitas dan dunia kreatif yang mewarnai keseharian saya.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="glass-burgundy glass-card-hover rounded-3xl p-6 ai-reactive-border">
+                    <div class="w-12 h-12 rounded-2xl bg-burgundy-700/90 border border-rosepink-300/25 flex items-center justify-center text-rosepink-300 text-xl mb-4">
+                        <i class="fa-solid fa-palette"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-rosepink-100 mb-2">Estetika & Desain</h3>
+                    <p class="text-sm text-rosepink-200/80 leading-relaxed">
+                        Menyukai perpaduan warna yang harmonis, fotografi estetik, serta menata tampilan visual yang anggun dan berkarakter.
+                    </p>
+                </div>
+
+                <div class="glass-burgundy glass-card-hover rounded-3xl p-6 ai-reactive-border">
+                    <div class="w-12 h-12 rounded-2xl bg-burgundy-700/90 border border-rosepink-300/25 flex items-center justify-center text-rosepink-300 text-xl mb-4">
+                        <i class="fa-solid fa-microchip"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-rosepink-100 mb-2">Teknologi & Tren Digital</h3>
+                    <p class="text-sm text-rosepink-200/80 leading-relaxed">
+                        Tertarik mengikuti perkembangan kecerdasan buatan (AI), media kreatif digital, dan aplikasi interaktif masa kini.
+                    </p>
+                </div>
+
+                <div class="glass-burgundy glass-card-hover rounded-3xl p-6 ai-reactive-border sm:col-span-2 lg:col-span-1">
+                    <div class="w-12 h-12 rounded-2xl bg-burgundy-700/90 border border-rosepink-300/25 flex items-center justify-center text-rosepink-300 text-xl mb-4">
+                        <i class="fa-solid fa-music"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-rosepink-100 mb-2">Musik & Inspirasi</h3>
+                    <p class="text-sm text-rosepink-200/80 leading-relaxed">
+                        Mendengarkan musik untuk menemani waktu belajar, bersantai di Kotamobagu, maupun mencari ide-ide baru yang segar.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 border-t border-rosepink-300/15 bg-burgundy-950/80 backdrop-blur-md py-8 px-4">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+                <p class="font-serif text-xl font-bold text-rosepink-100">AVELIA Cantica Rahel Makiwawu</p>
+                <p class="text-xs text-rosepink-300/70">Santana, Kotamobagu Barat • Lahir 07 Juli 2008</p>
+            </div>
+            <div class="text-xs font-mono text-rosepink-300/75">
+                Designed in <span class="text-rosepink-300">Pink Burgundy AI Edition</span> &copy; <span id="currentYear">2026</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WIDGET ASISTEN AI MINI INTERAKTIF (FLOATING AI ORB & CHAT PANEL) -->
+    <div class="fixed bottom-5 right-5 z-50 flex flex-col items-end">
+        
+        <!-- Panel Dialog Asisten AI -->
+        <div id="aiAssistantPanel" class="hidden mb-4 w-[calc(100vw-2.5rem)] sm:w-96 glass-burgundy rounded-3xl border border-rosepink-400/45 shadow-[0_25px_70px_rgba(15,2,7,0.9)] overflow-hidden transition-all duration-300">
+            <!-- Header Widget AI -->
+            <div class="bg-gradient-to-r from-burgundy-800 via-burgundy-700 to-rosepink-500/80 px-5 py-4 flex items-center justify-between border-b border-rosepink-300/20">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full bg-burgundy-950 border border-rosepink-300/50 flex items-center justify-center relative">
+                        <span class="w-2.5 h-2.5 rounded-full bg-rosepink-glow animate-ping absolute"></span>
+                        <i class="fa-solid fa-sparkles text-rosepink-200 text-xs relative"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-bold text-white leading-tight">Avelia AI Assistant</h4>
+                        <p class="text-[11px] font-mono text-rosepink-200">Mode Interaktif Aktif</p>
+                    </div>
+                </div>
+                <button onclick="closeAiAssistant()" class="w-8 h-8 rounded-full bg-burgundy-950/50 hover:bg-burgundy-950 text-rosepink-200 flex items-center justify-center transition-colors cursor-pointer" aria-label="Tutup Asisten AI">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
+
+            <!-- Area Pesan AI -->
+            <div id="aiChatMessages" class="p-4 h-64 overflow-y-auto space-y-3 text-xs sm:text-sm bg-burgundy-950/60">
+                <div class="flex items-start gap-2.5">
+                    <div class="w-7 h-7 rounded-full bg-burgundy-700 flex items-center justify-center text-rosepink-200 shrink-0 mt-0.5">
+                        <i class="fa-solid fa-robot text-[11px]"></i>
+                    </div>
+                    <div class="bg-burgundy-800/90 border border-rosepink-300/20 rounded-2xl rounded-tl-none p-3 text-rosepink-100 leading-relaxed">
+                        Halo! Saya asisten virtual <strong>AVELIA Cantica Rahel Makiwawu</strong>. Pilih topik cepat di bawah atau tanyakan informasi seputar profil Avelia!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tombol Pertanyaan Cepat (Quick Prompts) -->
+            <div class="p-3 bg-burgundy-900/90 border-t border-rosepink-300/15 space-y-2">
+                <p class="text-[10px] font-mono uppercase tracking-wider text-rosepink-400 px-1">Pilih Pertanyaan Instan:</p>
+                <div class="flex flex-wrap gap-1.5">
+                    <button onclick="askAiPreset('siapa')" class="px-3 py-1.5 rounded-full bg-burgundy-800 hover:bg-rosepink-500/35 border border-rosepink-300/25 text-[11px] text-rosepink-100 transition-colors cursor-pointer">
+                        Siapa Avelia?
+                    </button>
+                    <button onclick="askAiPreset('lahir')" class="px-3 py-1.5 rounded-full bg-burgundy-800 hover:bg-rosepink-500/35 border border-rosepink-300/25 text-[11px] text-rosepink-100 transition-colors cursor-pointer">
+                        Tanggal Lahir & Usia
+                    </button>
+                    <button onclick="askAiPreset('alamat')" class="px-3 py-1.5 rounded-full bg-burgundy-800 hover:bg-rosepink-500/35 border border-rosepink-300/25 text-[11px] text-rosepink-100 transition-colors cursor-pointer">
+                        Alamat Lengkap
+                    </button>
+                    <button onclick="askAiPreset('foto')" class="px-3 py-1.5 rounded-full bg-burgundy-800 hover:bg-rosepink-500/35 border border-rosepink-300/25 text-[11px] text-rosepink-100 transition-colors cursor-pointer">
+                        Cara Ganti Foto
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tombol Floating AI Orb Berdenyut -->
+        <button id="aiFloatingOrbBtn" onclick="toggleAiAssistant()" class="group relative w-16 h-16 rounded-full flex items-center justify-center shadow-[0_10px_35px_rgba(232,138,168,0.55)] cursor-pointer transition-transform hover:scale-105" aria-label="Buka Asisten AI">
+            <!-- Aura Denyut -->
+            <span class="absolute inset-0 rounded-full bg-rosepink-glow opacity-50 animate-ping"></span>
+            <span class="absolute inset-0 rounded-full bg-gradient-to-tr from-burgundy-700 via-rosepink-500 to-rosegold-400 border-2 border-rosepink-200/70"></span>
+            
+            <!-- Gelombang Suara AI di Tengah Orb -->
+            <div class="relative z-10 flex items-center justify-center gap-1 h-6">
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+            </div>
+        </button>
+    </div>
+
+    <!-- JavaScript untuk Animasi AI, Upload Foto, Kalkulasi Usia, dan Interaktivitas -->
+    <script>
+        // ==========================================
+        // 1. STATUS GLOBAL AI MODE
+        // ==========================================
+        let isAiModeActive = true;
+
+        function toggleAIMode() {
+            isAiModeActive = !isAiModeActive;
+            const body = document.body;
+            const label = document.getElementById('aiModeLabel');
+            const scanner = document.getElementById('heroScannerBeam');
+            const statusText = document.getElementById('aiStatusText');
+            const pingDot = document.getElementById('aiPingDot');
+
+            if (isAiModeActive) {
+                body.classList.add('ai-mode-active');
+                label.textContent = 'AI MODE: AKTIF';
+                scanner.style.display = 'block';
+                statusText.textContent = '● SINKRONISASI AI OPTIMAL';
+                pingDot.style.display = 'inline-flex';
+                showToast('AI Mode Diaktifkan', 'Efek pemindai hologram & partikel neural aktif.');
+            } else {
+                body.classList.remove('ai-mode-active');
+                label.textContent = 'AI MODE: STANDBY';
+                scanner.style.display = 'none';
+                statusText.textContent = '○ MODE KLASIK ELEGAN';
+                pingDot.style.display = 'none';
+                showToast('Mode Klasik', 'Tampilan tenang Pink Burgundy diaktifkan.');
+            }
+        }
+
+        // ==========================================
+        // 2. FITUR UNGGAH / GANTI FOTO PROFIL SENDIRI
+        // ==========================================
+        function handleProfilePhotoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            if (!file.type.startsWith('image/')) {
+                showToast('Format Tidak Sesuai', 'Silakan pilih file gambar (JPG, PNG, atau WEBP).');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const imgElement = document.getElementById('profilePhotoImg');
+                imgElement.src = e.target.result;
+                
+                // Simpan sementara di sessionStorage agar tetap tampil selama sesi berlangsung
+                try {
+                    sessionStorage.setItem('avelia_custom_photo', e.target.result);
+                } catch (err) {
+                    // Abaikan jika ukuran gambar melebihi kuota sessionStorage
+                }
+
+                showToast('Foto Berhasil Dipasang!', 'Foto profil Avelia telah diperbarui di halaman depan.');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // ==========================================
+        // 3. KALKULASI USIA OTOMATIS (07 JULI 2008)
+        // ==========================================
+        function updateDynamicAge() {
+            const birthDate = new Date(2008, 6, 7); // Bulan dimulai dari 0 (6 = Juli)
+            const today = new Date();
+            let age = today.getFullYear() - birthDate.getFullYear();
+            const monthDiff = today.getMonth() - birthDate.getMonth();
+            
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+
+            const ageBadge = document.getElementById('autoAgeBadge');
+            if (ageBadge) {
+                ageBadge.textContent = `${age} Tahun`;
+            }
+
+            const yearEl = document.getElementById('currentYear');
+            if (yearEl) {
+                yearEl.textContent = today.getFullYear();
+            }
+        }
+
+        // ==========================================
+        // 4. ANIMASI KETIKAN OTOMATIS (TYPING EFFECT)
+        // ==========================================
+        const aiPhrases = [
+            "Identitas Terverifikasi: AVELIA Cantica Rahel Makiwawu",
+            "Lahir di Kotamobagu, 07 Juli 2008 ✨",
+            "Berdomisili di Santana, Kotamobagu Barat",
+            "Tema Estetik: Pink Burgundy & AI Neural Interface"
+        ];
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function runAiTypingEffect() {
+            const typingTarget = document.getElementById('aiTypingText');
+            if (!typingTarget) return;
+
+            const currentPhrase = aiPhrases[phraseIndex];
+            
+            if (isDeleting) {
+                typingTarget.textContent = currentPhrase.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingTarget.textContent = currentPhrase.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let typingSpeed = isDeleting ? 28 : 55;
+
+            if (!isDeleting && charIndex === currentPhrase.length) {
+                typingSpeed = 2200; // Jeda setelah kalimat selesai diketik
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % aiPhrases.length;
+                typingSpeed = 400;
+            }
+
+            setTimeout(runAiTypingEffect, typingSpeed);
+        }
+
+        // ==========================================
+        // 5. WIDGET ASISTEN AI MINI INTERAKTIF
+        // ==========================================
+        function toggleAiAssistant() {
+            const panel = document.getElementById('aiAssistantPanel');
+            panel.classList.toggle('hidden');
+        }
+
+        function openAiAssistant() {
+            const panel = document.getElementById('aiAssistantPanel');
+            panel.classList.remove('hidden');
+        }
+
+        function closeAiAssistant() {
+            const panel = document.getElementById('aiAssistantPanel');
+            panel.classList.add('hidden');
+        }
+
+        function askAiPreset(topic) {
+            const chatBox = document.getElementById('aiChatMessages');
+            let userText = "";
+            let aiReply = "";
+
+            if (topic === 'siapa') {
+                userText = "Siapa pemilik website profil ini?";
+                aiReply = "Website ini adalah profil digital resmi milik <strong>AVELIA Cantica Rahel Makiwawu</strong>, dirancang khusus dengan nuansa elegan Pink Burgundy dan teknologi interaktif AI.";
+            } else if (topic === 'lahir') {
+                userText = "Kapan dan di mana Avelia lahir?";
+                aiReply = "Avelia lahir di <strong>Kotamobagu pada tanggal 07 Juli 2008</strong> (berzodiak Cancer).";
+            } else if (topic === 'alamat') {
+                userText = "Di mana alamat tempat tinggal Avelia?";
+                aiReply = "Avelia berdomisili di <strong>Santana, Kotamobagu Barat</strong>, Sulawesi Utara.";
+            } else if (topic === 'foto') {
+                userText = "Bagaimana cara memasang foto saya di depan?";
+                aiReply = "Mudah sekali! Klik tombol <strong>\"Ganti Foto Profil Saya\"</strong> tepat di bawah bingkai foto utama di bagian atas halaman, lalu pilih foto dari galeri HP atau laptop Anda.";
+            }
+
+            // Tambahkan bubble pertanyaan pengguna
+            chatBox.innerHTML += `
+                <div class="flex justify-end">
+                    <div class="bg-gradient-to-r from-burgundy-700 to-rosepink-500/80 text-white rounded-2xl rounded-tr-none px-3.5 py-2.5 max-w-[82%] shadow">
+                        ${userText}
+                    </div>
+                </div>
+            `;
+
+            // Tambahkan bubble jawaban AI dengan sedikit jeda
+            setTimeout(() => {
+                chatBox.innerHTML += `
+                    <div class="flex items-start gap-2.5">
+                        <div class="w-7 h-7 rounded-full bg-burgundy-700 flex items-center justify-center text-rosepink-200 shrink-0 mt-0.5">
+                            <i class="fa-solid fa-sparkles text-[11px]"></i>
+                        </div>
+                        <div class="bg-burgundy-800/90 border border-rosepink-300/20 rounded-2xl rounded-tl-none p-3 text-rosepink-100 leading-relaxed">
+                            ${aiReply}
+                        </div>
+                    </div>
+                `;
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }, 300);
+
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        // ==========================================
+        // 6. SALIN BIODATA & NOTIFIKASI TOAST
+        // ==========================================
+        function copyBiodata() {
+            const textToCopy = 
+`PROFIL PRIBADI
+Nama Lengkap: AVELIA Cantica Rahel Makiwawu
+Tempat, Tanggal Lahir: Kotamobagu, 07 Juli 2008
+Alamat: Santana, Kotamobagu Barat`;
+
+            const tempInput = document.createElement('textarea');
+            tempInput.value = textToCopy;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            showToast('Biodata Disalin!', 'Informasi profil Avelia siap ditempel (paste).');
+        }
+
+        let toastTimeout;
+        function showToast(title, message) {
+            const toast = document.getElementById('toastNotification');
+            document.getElementById('toastTitle').textContent = title;
+            document.getElementById('toastMessage').textContent = message;
+
+            toast.classList.remove('translate-x-[150%]');
+            toast.classList.add('translate-x-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('translate-x-0');
+                toast.classList.add('translate-x-[150%]');
+            }, 3400);
+        }
+
+        // ==========================================
+        // 7. ANIMASI CANVAS NEURAL NETWORK AI
+        // ==========================================
+        function initNeuralCanvas() {
+            const canvas = document.getElementById('aiNeuralCanvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            let mouse = { x: null, y: null, radius: 140 };
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                createParticles();
+            }
+
+            function createParticles() {
+                particles = [];
+                const particleCount = Math.min(Math.floor((canvas.width * canvas.height) / 18000), 75);
+                const colors = ['#F4C2D7', '#E88AA8', '#FF6B9D', '#D4AF37'];
+
+                for (let i = 0; i < particleCount; i++) {
+                    particles.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        vx: (Math.random() - 0.5) * 0.65,
+                        vy: (Math.random() - 0.5) * 0.65,
+                        radius: Math.random() * 2 + 1,
+                        color: colors[Math.floor(Math.random() * colors.length)]
+                    });
+                }
+            }
+
+            window.addEventListener('mousemove', (e) => {
+                mouse.x = e.clientX;
+                mouse.y = e.clientY;
+            });
+
+            window.addEventListener('mouseout', () => {
+                mouse.x = null;
+                mouse.y = null;
+            });
+
+            window.addEventListener('resize', resizeCanvas);
+
+            function animateNeural() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                const speedMultiplier = isAiModeActive ? 1.2 : 0.45;
+                const connectionDist = isAiModeActive ? 135 : 95;
+
+                for (let i = 0; i < particles.length; i++) {
+                    let p = particles[i];
+                    p.x += p.vx * speedMultiplier;
+                    p.y += p.vy * speedMultiplier;
+
+                    if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                    if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+                    // Gambar titik partikel
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.fill();
+
+                    // Hubungkan garis neural antar partikel terdekat
+                    for (let j = i + 1; j < particles.length; j++) {
+                        let p2 = particles[j];
+                        let dx = p.x - p2.x;
+                        let dy = p.y - p2.y;
+                        let dist = Math.sqrt(dx * dx + dy * dy);
+
+                        if (dist < connectionDist) {
+                            ctx.beginPath();
+                            ctx.strokeStyle = `rgba(232, 138, 168, ${(1 - dist / connectionDist) * (isAiModeActive ? 0.32 : 0.14)})`;
+                            ctx.lineWidth = 0.8;
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(p2.x, p2.y);
+                            ctx.stroke();
+                        }
+                    }
+
+                    // Interaksi kursor mouse dengan partikel AI
+                    if (mouse.x !== null && mouse.y !== null) {
+                        let mdx = p.x - mouse.x;
+                        let mdy = p.y - mouse.y;
+                        let mDist = Math.sqrt(mdx * mdx + mdy * mdy);
+                        if (mDist < mouse.radius) {
+                            ctx.beginPath();
+                            ctx.strokeStyle = `rgba(255, 107, 157, ${(1 - mDist / mouse.radius) * 0.45})`;
+                            ctx.lineWidth = 1;
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(mouse.x, mouse.y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+
+                requestAnimationFrame(animateNeural);
+            }
+
+            resizeCanvas();
+            animateNeural();
+        }
+
+        // Jalankan saat halaman selesai dimuat
+        window.onload = function() {
+            document.body.classList.add('ai-mode-active');
+            updateDynamicAge();
+            runAiTypingEffect();
+            initNeuralCanvas();
+
+            // Cek jika pengguna sebelumnya sudah mengunggah foto profil di sesi ini
+            const savedPhoto = sessionStorage.getItem('avelia_custom_photo');
+            if (savedPhoto) {
+                document.getElementById('profilePhotoImg').src = savedPhoto;
+            }
+        };
+    </script>
+</body>
+</html>
