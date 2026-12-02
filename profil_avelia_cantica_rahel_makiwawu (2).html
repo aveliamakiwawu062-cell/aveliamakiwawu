@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Pribadi - Avelia Cantica Rahel Makiwawu</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Konfigurasi Warna Kustom Tailwind untuk Tema Pink Burgundy -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        burgundy: {
+                            950: '#2E0714',
+                            900: '#4A0E23',
+                            800: '#6B1432',
+                            700: '#8E1B43',
+                            600: '#B02556',
+                        },
+                        rosegold: {
+                            100: '#FBEAEF',
+                            200: '#F6D1DC',
+                            300: '#EEAEC1',
+                            400: '#E2809F',
+                            500: '#D4577E',
+                        },
+                        cream: {
+                            50: '#FFFDFD',
+                            100: '#FDF7F8',
+                            200: '#F9ECEF',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-cream-100 text-burgundy-950 font-sans antialiased selection:bg-burgundy-800 selection:text-white overflow-x-hidden">
+
+    <!-- Toast Notification (Pengganti alert) -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-burgundy-900 text-white px-5 py-3.5 rounded-2xl shadow-xl border border-rosegold-300/30 flex items-center gap-3">
+            <i id="toast-icon" class="fa-solid fa-circle-check text-rosegold-300 text-lg"></i>
+            <span id="toast-message" class="text-sm font-medium">Pesan notifikasi</span>
+        </div>
+    </div>
+
+    <!-- Dekorasi Latar Belakang Halus -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-rosegold-200/40 blur-3xl"></div>
+        <div class="absolute top-1/3 -left-32 w-80 h-80 rounded-full bg-burgundy-700/10 blur-3xl"></div>
+        <div class="absolute bottom-0 right-1/4 w-96 h-96 rounded-full bg-rosegold-300/30 blur-3xl"></div>
+    </div>
+
+    <!-- 1. Navigasi Bar (Navbar) -->
+    <header class="sticky top-0 z-40 bg-cream-50/85 backdrop-blur-md border-b border-rosegold-200/70 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo / Nama Singkat -->
+                <a href="#beranda" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-burgundy-800 to-burgundy-950 text-rosegold-100 flex items-center justify-center font-serif font-bold text-lg shadow-md group-hover:scale-105 transition-transform">
+                        A
+                    </div>
+                    <div>
+                        <span class="font-serif font-bold text-xl tracking-wide text-burgundy-900 block leading-none">Avelia</span>
+                        <span class="text-[11px] uppercase tracking-[0.2em] text-burgundy-700 font-medium">Personal Space</span>
+                    </div>
+                </a>
+
+                <!-- Menu Navigasi Desktop -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#beranda" class="text-sm font-medium text-burgundy-900 hover:text-burgundy-600 transition-colors py-2">Beranda</a>
+                    <a href="#tentang" class="text-sm font-medium text-burgundy-900 hover:text-burgundy-600 transition-colors py-2">Tentang Saya</a>
+                    <a href="#biodata" class="text-sm font-medium text-burgundy-900 hover:text-burgundy-600 transition-colors py-2">Biodata</a>
+                    <a href="#minat" class="text-sm font-medium text-burgundy-900 hover:text-burgundy-600 transition-colors py-2">Minat & Galeri</a>
+                    <a href="#kontak" class="px-5 py-2.5 rounded-full bg-burgundy-800 hover:bg-burgundy-900 text-white text-sm font-medium shadow-md shadow-burgundy-900/15 transition-all hover:-translate-y-0.5">
+                        Kontak
+                    </a>
+                </nav>
+
+                <!-- Tombol Menu Mobile -->
+                <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-3 rounded-xl text-burgundy-900 hover:bg-rosegold-100 transition-colors">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cream-50 border-b border-rosegold-200 px-4 pt-2 pb-6 space-y-2 shadow-lg">
+            <a href="#beranda" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-burgundy-900 hover:bg-rosegold-100">Beranda</a>
+            <a href="#tentang" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-burgundy-900 hover:bg-rosegold-100">Tentang Saya</a>
+            <a href="#biodata" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-burgundy-900 hover:bg-rosegold-100">Biodata Lengkap</a>
+            <a href="#minat" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-burgundy-900 hover:bg-rosegold-100">Minat & Galeri</a>
+            <a href="#kontak" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium bg-burgundy-800 text-white text-center mt-2">Hubungi Saya</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. Hero Section (Halaman Depan dengan Bingkai Foto Interaktif) -->
+        <section id="beranda" class="pt-10 pb-20 md:pt-16 md:pb-28 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-6xl mx-auto">
+                <div class="bg-gradient-to-br from-burgundy-950 via-burgundy-900 to-burgundy-800 rounded-[2.5rem] p-8 sm:p-12 lg:p-16 text-white shadow-2xl shadow-burgundy-950/25 relative overflow-hidden">
+                    
+                    <!-- Aksen Lingkaran Dekoratif di dalam Card Hero -->
+                    <div class="absolute top-0 right-0 w-72 h-72 bg-rosegold-400/15 rounded-full blur-2xl -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
+                    <div class="absolute bottom-0 left-0 w-64 h-64 bg-burgundy-600/25 rounded-full blur-2xl translate-y-1/2 -translate-x-1/4 pointer-events-none"></div>
+
+                    <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                        
+                        <!-- Kolom Kiri: Teks Sapaan & Nama Lengkap -->
+                        <div class="lg:col-span-7 text-center lg:text-left order-2 lg:order-1 space-y-6">
+                            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-rosegold-300/30 backdrop-blur-sm">
+                                <span class="w-2 h-2 rounded-full bg-rosegold-300 animate-pulse"></span>
+                                <span class="text-xs sm:text-sm font-medium text-rosegold-100 tracking-wide">Halo, Selamat Datang di Profil Saya</span>
+                            </div>
+
+                            <h1 class="font-serif text-3xl sm:text-5xl lg:text-[3.25rem] font-bold leading-tight tracking-tight text-cream-50">
+                                <span class="block text-rosegold-300 text-2xl sm:text-3xl font-normal italic mb-1">Saya,</span>
+                                AVELIA Cantica Rahel Makiwawu
+                            </h1>
+
+                            <p class="text-rosegold-100/90 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed font-light">
+                                Pribadi yang hangat, penuh semangat, dan selalu antusias mengeksplorasi hal-hal baru. Berasal dari Kota Kotamobagu dengan mimpi besar dan langkah yang percaya diri.
+                            </p>
+
+                            <!-- Info Singkat Pill -->
+                            <div class="flex flex-wrap justify-center lg:justify-start gap-3 pt-1">
+                                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-burgundy-950/50 border border-rosegold-300/20 text-xs sm:text-sm text-rosegold-100">
+                                    <i class="fa-solid fa-location-dot text-rosegold-300"></i>
+                                    Santana, Kotamobagu Barat
+                                </span>
+                                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-burgundy-950/50 border border-rosegold-300/20 text-xs sm:text-sm text-rosegold-100">
+                                    <i class="fa-solid fa-cake-candles text-rosegold-300"></i>
+                                    07 Juli 2008
+                                </span>
+                            </div>
+
+                            <!-- Tombol Aksi -->
+                            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                                <a href="#biodata" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-gradient-to-r from-rosegold-300 to-rosegold-400 hover:from-rosegold-200 hover:to-rosegold-300 text-burgundy-950 font-semibold text-sm shadow-lg shadow-burgundy-950/40 transition-all transform hover:-translate-y-0.5 text-center">
+                                    Lihat Biodata Lengkap
+                                </a>
+                                <a href="#kontak" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-white/10 hover:bg-white/20 border border-rosegold-200/30 text-white font-medium text-sm transition-all text-center">
+                                    Sapa Avelia
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Kolom Kanan: Foto Profil Utama & Fitur Unggah Foto -->
+                        <div class="lg:col-span-5 flex flex-col items-center order-1 lg:order-2">
+                            <div class="relative group">
+                                <!-- Efek Glow Pink Burgundy di belakang foto -->
+                                <div class="absolute -inset-3 rounded-full bg-gradient-to-tr from-rosegold-400 via-burgundy-600 to-rosegold-200 opacity-75 blur-lg group-hover:opacity-100 transition duration-500"></div>
+                                
+                                <!-- Bingkai Lingkaran Foto Profil -->
+                                <div class="relative w-60 h-60 sm:w-72 sm:h-72 rounded-full p-2 bg-gradient-to-b from-rosegold-200 via-rosegold-400 to-burgundy-700 shadow-2xl">
+                                    <div class="w-full h-full rounded-full overflow-hidden bg-burgundy-950 relative flex items-center justify-center">
+                                        
+                                        <!-- Gambar Profil (Default Avatar Estetis SVG / Gambar Unggahan Pengguna) -->
+                                        <img id="profile-image-preview" 
+                                             src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><defs><linearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' stop-color='%236B1432'/><stop offset='100%25' stop-color='%232E0714'/></linearGradient><linearGradient id='dress' x1='0%25' y1='0%25' x2='0%25' y2='100%25'><stop offset='0%25' stop-color='%23EEAEC1'/><stop offset='100%25' stop-color='%23D4577E'/></linearGradient></defs><rect width='400' height='400' fill='url(%23bg)'/><circle cx='200' cy='200' r='165' fill='none' stroke='%23F6D1DC' stroke-opacity='0.2' stroke-width='2' stroke-dasharray='8 6'/><path d='M135 160 C135 95, 265 95, 265 160 C275 220, 285 270, 260 290 L140 290 C115 270, 125 220, 135 160 Z' fill='%231E050D'/><path d='M100 390 C105 310, 150 285, 200 285 C250 285, 295 310, 300 390 Z' fill='url(%23dress)'/><rect x='182' y='240' width='36' height='55' rx='18' fill='%23F7D6C4'/><ellipse cx='200' cy='185' rx='54' ry='66' fill='%23FBE0D0'/><path d='M145 175 C150 115, 245 110, 255 175 C235 145, 175 145, 145 175 Z' fill='%231E050D'/><circle cx='180' cy='185' r='5' fill='%232E0714'/><circle cx='220' cy='185' r='5' fill='%232E0714'/><ellipse cx='168' cy='200' rx='9' ry='5' fill='%23E2809F' opacity='0.5'/><ellipse cx='232' cy='200' rx='9' ry='5' fill='%23E2809F' opacity='0.5'/><path d='M186 214 Q200 226 214 214' fill='none' stroke='%23B02556' stroke-width='3.5' stroke-linecap='round'/><text x='200' y='355' font-family='Georgia, serif' font-size='16' fill='%232E0714' font-weight='bold' text-anchor='middle' letter-spacing='2'>AVELIA</text></svg>" 
+                                             alt="Foto Profil Avelia Cantica Rahel Makiwawu" 
+                                             class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105">
+
+                                        <!-- Overlay Hover untuk Ganti Foto -->
+                                        <label for="photo-upload-input" class="absolute inset-0 bg-burgundy-950/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center cursor-pointer text-center p-4">
+                                            <i class="fa-solid fa-camera text-rosegold-200 text-2xl mb-2"></i>
+                                            <span class="text-xs font-medium text-white">Klik untuk Unggah Foto Anda</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Lencana Kecil di Sudut Bingkai -->
+                                <div class="absolute bottom-3 right-3 w-11 h-11 rounded-full bg-cream-50 text-burgundy-800 shadow-lg flex items-center justify-center border-2 border-rosegold-300" title="Avelia Cantica Rahel Makiwawu">
+                                    <i class="fa-solid fa-sparkles text-burgundy-700 text-sm"></i>
+                                </div>
+                            </div>
+
+                            <!-- Input File Tersembunyi & Tombol Interaktif Unggah Foto -->
+                            <input type="file" id="photo-upload-input" accept="image/*" class="hidden">
+                            
+                            <div class="mt-5 flex flex-col items-center gap-2">
+                                <button type="button" id="trigger-upload-btn" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 border border-rosegold-300/40 text-rosegold-100 text-xs sm:text-sm font-medium transition-all cursor-pointer shadow-sm">
+                                    <i class="fa-solid fa-image text-rosegold-300"></i>
+                                    <span>Ganti / Unggah Foto Profil</span>
+                                </button>
+                                <button type="button" id="reset-photo-btn" class="hidden text-[11px] text-rosegold-300 hover:text-white underline transition-colors">
+                                    Kembalikan ke Avatar Default
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Bagian Tentang Saya (About Me) -->
+        <section id="tentang" class="py-16 md:py-24 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span class="text-xs font-bold uppercase tracking-[0.25em] text-burgundy-700 block mb-2">Mengenal Lebih Dekat</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-burgundy-950">Tentang Saya</h2>
+                    <div class="w-20 h-1 bg-gradient-to-r from-burgundy-800 to-rosegold-400 mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <div class="bg-cream-50 rounded-3xl p-8 sm:p-12 shadow-xl shadow-burgundy-900/5 border border-rosegold-200/80">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                        <div class="md:col-span-4 flex justify-center">
+                            <div class="w-44 h-44 rounded-3xl bg-gradient-to-br from-rosegold-100 to-rosegold-200/70 border border-rosegold-300/60 flex flex-col items-center justify-center p-6 text-center shadow-inner">
+                                <span class="font-serif text-5xl font-bold text-burgundy-800 mb-1">07</span>
+                                <span class="text-sm font-semibold uppercase tracking-widest text-burgundy-700">Juli 2008</span>
+                                <div class="w-10 h-0.5 bg-burgundy-700/30 my-2.5"></div>
+                                <span class="text-xs text-burgundy-900/80 font-medium">Kotamobagu</span>
+                            </div>
+                        </div>
+                        <div class="md:col-span-8 space-y-4 text-burgundy-950/85 leading-relaxed text-base sm:text-lg">
+                            <p>
+                                Halo! Nama lengkap saya <strong class="text-burgundy-900 font-semibold">Avelia Cantica Rahel Makiwawu</strong>. Saya lahir di kota yang sejuk dan penuh kehangatan, <strong class="text-burgundy-900 font-semibold">Kotamobagu</strong>, pada tanggal <strong class="text-burgundy-900 font-semibold">07 Juli 2008</strong>, dan saat ini menetap di <strong class="text-burgundy-900 font-semibold">Santana, Kotamobagu Barat</strong>.
+                            </p>
+                            <p>
+                                Sebagai generasi muda yang tumbuh dengan semangat belajar tinggi, saya percaya bahwa setiap hari adalah kesempatan berharga untuk mengembangkan potensi diri, membangun persahabatan yang positif, serta menebarkan kebaikan bagi lingkungan sekitar.
+                            </p>
+                            <div class="pt-2 flex flex-wrap gap-2">
+                                <span class="px-3.5 py-1.5 rounded-full bg-rosegold-100 text-burgundy-800 text-xs font-semibold">Ramah & Ceria</span>
+                                <span class="px-3.5 py-1.5 rounded-full bg-rosegold-100 text-burgundy-800 text-xs font-semibold">Kreatif</span>
+                                <span class="px-3.5 py-1.5 rounded-full bg-rosegold-100 text-burgundy-800 text-xs font-semibold">Suka Belajar Hal Baru</span>
+                                <span class="px-3.5 py-1.5 rounded-full bg-rosegold-100 text-burgundy-800 text-xs font-semibold">Estetika Pink Burgundy</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Bagian Biodata Lengkap -->
+        <section id="biodata" class="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-transparent via-rosegold-100/50 to-transparent">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span class="text-xs font-bold uppercase tracking-[0.25em] text-burgundy-700 block mb-2">Informasi Pribadi</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-burgundy-950">Biodata Lengkap</h2>
+                    <div class="w-20 h-1 bg-gradient-to-r from-burgundy-800 to-rosegold-400 mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Kartu 1: Nama Lengkap -->
+                    <div class="bg-cream-50 p-6 sm:p-7 rounded-3xl border border-rosegold-200 shadow-lg shadow-burgundy-900/5 hover:border-burgundy-700/40 transition-all flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-burgundy-900 text-rosegold-200 flex items-center justify-center shrink-0 shadow-md">
+                            <i class="fa-solid fa-user text-lg"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-burgundy-700 block mb-1">Nama Lengkap</span>
+                            <h3 class="font-serif text-xl font-bold text-burgundy-950">Avelia Cantica Rahel Makiwawu</h3>
+                            <p class="text-xs text-burgundy-900/60 mt-1">Nama Panggilan: Avelia / Avel</p>
+                        </div>
+                    </div>
+
+                    <!-- Kartu 2: Tempat & Tanggal Lahir -->
+                    <div class="bg-cream-50 p-6 sm:p-7 rounded-3xl border border-rosegold-200 shadow-lg shadow-burgundy-900/5 hover:border-burgundy-700/40 transition-all flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-burgundy-800 text-rosegold-200 flex items-center justify-center shrink-0 shadow-md">
+                            <i class="fa-solid fa-calendar-heart fa-calendar-days text-lg"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-burgundy-700 block mb-1">Tempat, Tanggal Lahir</span>
+                            <h3 class="font-serif text-xl font-bold text-burgundy-950">Kotamobagu, 07 Juli 2008</h3>
+                            <p class="text-xs text-burgundy-900/60 mt-1">Zodiak: Cancer • Usia: <span id="usia-display">18</span> Tahun</p>
+                        </div>
+                    </div>
+
+                    <!-- Kartu 3: Alamat Domisili -->
+                    <div class="bg-cream-50 p-6 sm:p-7 rounded-3xl border border-rosegold-200 shadow-lg shadow-burgundy-900/5 hover:border-burgundy-700/40 transition-all flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-burgundy-700 text-rosegold-100 flex items-center justify-center shrink-0 shadow-md">
+                            <i class="fa-solid fa-map-location-dot text-lg"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-burgundy-700 block mb-1">Alamat Lengkap</span>
+                            <h3 class="font-serif text-xl font-bold text-burgundy-950">Santana, Kotamobagu Barat</h3>
+                            <p class="text-xs text-burgundy-900/60 mt-1">Kota Kotamobagu, Sulawesi Utara</p>
+                        </div>
+                    </div>
+
+                    <!-- Kartu 4: Identitas & Warna Favorit -->
+                    <div class="bg-cream-50 p-6 sm:p-7 rounded-3xl border border-rosegold-200 shadow-lg shadow-burgundy-900/5 hover:border-burgundy-700/40 transition-all flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-burgundy-800 to-rosegold-500 text-white flex items-center justify-center shrink-0 shadow-md">
+                            <i class="fa-solid fa-palette text-lg"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-burgundy-700 block mb-1">Gaya & Warna Favorit</span>
+                            <h3 class="font-serif text-xl font-bold text-burgundy-950">Pink Burgundy & Rose Gold</h3>
+                            <p class="text-xs text-burgundy-900/60 mt-1">Elegan, Hangat, dan Klasik</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Bagian Hobi, Minat & Kutipan Favorit -->
+        <section id="minat" class="py-16 md:py-24 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span class="text-xs font-bold uppercase tracking-[0.25em] text-burgundy-700 block mb-2">Hal yang Saya Sukai</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-burgundy-950">Minat & Inspirasi</h2>
+                    <div class="w-20 h-1 bg-gradient-to-r from-burgundy-800 to-rosegold-400 mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <!-- Grid Kartu Minat -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-12">
+                    <div class="bg-cream-50 rounded-3xl p-7 border border-rosegold-200 text-center hover:-translate-y-1 transition-transform shadow-md shadow-burgundy-900/5">
+                        <div class="w-14 h-14 rounded-2xl bg-rosegold-100 text-burgundy-800 mx-auto flex items-center justify-center mb-4 text-xl">
+                            <i class="fa-solid fa-music"></i>
+                        </div>
+                        <h3 class="font-serif text-lg font-bold text-burgundy-950 mb-2">Musik & Seni</h3>
+                        <p class="text-sm text-burgundy-900/75 leading-relaxed">
+                            Menikmati alunan musik yang menenangkan dan mengekspresikan kreativitas melalui estetika visual.
+                        </p>
+                    </div>
+
+                    <div class="bg-cream-50 rounded-3xl p-7 border border-rosegold-200 text-center hover:-translate-y-1 transition-transform shadow-md shadow-burgundy-900/5">
+                        <div class="w-14 h-14 rounded-2xl bg-rosegold-100 text-burgundy-800 mx-auto flex items-center justify-center mb-4 text-xl">
+                            <i class="fa-solid fa-camera-retro"></i>
+                        </div>
+                        <h3 class="font-serif text-lg font-bold text-burgundy-950 mb-2">Fotografi & Momen</h3>
+                        <p class="text-sm text-burgundy-900/75 leading-relaxed">
+                            Mengabadikan momen-momen berharga bersama keluarga dan sahabat di sekitar Kotamobagu.
+                        </p>
+                    </div>
+
+                    <div class="bg-cream-50 rounded-3xl p-7 border border-rosegold-200 text-center hover:-translate-y-1 transition-transform shadow-md shadow-burgundy-900/5">
+                        <div class="w-14 h-14 rounded-2xl bg-rosegold-100 text-burgundy-800 mx-auto flex items-center justify-center mb-4 text-xl">
+                            <i class="fa-solid fa-book-open-reader"></i>
+                        </div>
+                        <h3 class="font-serif text-lg font-bold text-burgundy-950 mb-2">Pengembangan Diri</h3>
+                        <p class="text-sm text-burgundy-900/75 leading-relaxed">
+                            Terus belajar, membaca hal-hal inspiratif, dan mempersiapkan masa depan yang cerah.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Kutipan Favorit -->
+                <div class="bg-gradient-to-r from-burgundy-900 to-burgundy-800 rounded-3xl p-8 sm:p-10 text-center text-white shadow-xl relative overflow-hidden">
+                    <i class="fa-solid fa-quote-left text-4xl text-rosegold-300/25 mb-3 block"></i>
+                    <blockquote class="font-serif italic text-xl sm:text-2xl text-cream-50 max-w-2xl mx-auto leading-relaxed">
+                        "Jadilah seperti bunga mawar burgundy—anggun dalam kesederhanaan, kuat dalam pendirian, dan selalu memberi keindahan di mana pun berada."
+                    </blockquote>
+                    <p class="mt-4 text-xs uppercase tracking-[0.2em] text-rosegold-300 font-semibold">— Avelia Cantica Rahel Makiwawu</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Bagian Kontak & Pesan Singkat -->
+        <section id="kontak" class="py-16 md:py-24 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-cream-50 rounded-[2.5rem] p-8 sm:p-12 border border-rosegold-200 shadow-xl shadow-burgundy-900/10">
+                    <div class="text-center max-w-xl mx-auto mb-10">
+                        <span class="text-xs font-bold uppercase tracking-[0.25em] text-burgundy-700 block mb-2">Terhubung Bersama</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-burgundy-950">Kirim Sapaan</h2>
+                        <p class="text-sm sm:text-base text-burgundy-900/75 mt-3">
+                            Ingin berkenalan atau meninggalkan pesan hangat untuk Avelia? Silakan tulis pesan di bawah ini atau salin informasi profil.
+                        </p>
+                    </div>
+
+                    <form id="contact-form" class="space-y-5 max-w-xl mx-auto">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="sender-name" class="block text-xs font-semibold uppercase tracking-wider text-burgundy-800 mb-2">Nama Anda</label>
+                                <input type="text" id="sender-name" required placeholder="Masukkan nama Anda" class="w-full px-4 py-3 rounded-2xl bg-cream-100 border border-rosegold-300/70 focus:outline-none focus:border-burgundy-800 text-sm text-burgundy-950">
+                            </div>
+                            <div>
+                                <label for="sender-origin" class="block text-xs font-semibold uppercase tracking-wider text-burgundy-800 mb-2">Asal Kota</label>
+                                <input type="text" id="sender-origin" placeholder="Contoh: Kotamobagu" class="w-full px-4 py-3 rounded-2xl bg-cream-100 border border-rosegold-300/70 focus:outline-none focus:border-burgundy-800 text-sm text-burgundy-950">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="sender-message" class="block text-xs font-semibold uppercase tracking-wider text-burgundy-800 mb-2">Pesan Hangat</label>
+                            <textarea id="sender-message" rows="3" required placeholder="Tulis salam atau pesan untuk Avelia..." class="w-full px-4 py-3 rounded-2xl bg-cream-100 border border-rosegold-300/70 focus:outline-none focus:border-burgundy-800 text-sm text-burgundy-950"></textarea>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                            <button type="submit" class="flex-1 py-3.5 px-6 rounded-full bg-burgundy-800 hover:bg-burgundy-900 text-white font-semibold text-sm shadow-lg shadow-burgundy-900/20 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>Kirim Pesan</span>
+                            </button>
+                            <button type="button" id="copy-profile-btn" class="py-3.5 px-6 rounded-full bg-rosegold-100 hover:bg-rosegold-200 text-burgundy-900 font-semibold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer">
+                                <i class="fa-regular fa-copy"></i>
+                                <span>Salin Biodata</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Elegan -->
+    <footer class="bg-burgundy-950 text-rosegold-100 py-12 px-4 sm:px-6 lg:px-8 border-t border-burgundy-800">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6 text-center md:text-left">
+            <div>
+                <h3 class="font-serif text-xl font-bold text-white">Avelia Cantica Rahel Makiwawu</h3>
+                <p class="text-xs text-rosegold-300/80 mt-1">Santana, Kotamobagu Barat • Lahir 07 Juli 2008</p>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <a href="#beranda" aria-label="Beranda" class="w-10 h-10 rounded-full bg-burgundy-900 hover:bg-burgundy-700 flex items-center justify-center text-rosegold-200 transition-colors">
+                    <i class="fa-solid fa-house text-sm"></i>
+                </a>
+                <a href="#biodata" aria-label="Biodata" class="w-10 h-10 rounded-full bg-burgundy-900 hover:bg-burgundy-700 flex items-center justify-center text-rosegold-200 transition-colors">
+                    <i class="fa-solid fa-id-card text-sm"></i>
+                </a>
+                <a href="#kontak" aria-label="Kontak" class="w-10 h-10 rounded-full bg-burgundy-900 hover:bg-burgundy-700 flex items-center justify-center text-rosegold-200 transition-colors">
+                    <i class="fa-solid fa-envelope text-sm"></i>
+                </a>
+            </div>
+
+            <p class="text-xs text-rosegold-300/70">
+                &copy; <span id="current-year">2026</span> Avelia Cantica Rahel Makiwawu. Dibuat dengan tema Pink Burgundy.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Script Interaktif -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Toggle Menu Mobile
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // 2. Fungsi Notifikasi Toast (Pengganti alert)
+            const toast = document.getElementById('toast-notification');
+            const toastMessage = document.getElementById('toast-message');
+            let toastTimeout;
+
+            function showToast(message) {
+                toastMessage.textContent = message;
+                toast.classList.remove('translate-y-24', 'opacity-0');
+                clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => {
+                    toast.classList.add('translate-y-24', 'opacity-0');
+                }, 3500);
+            }
+
+            // 3. Fitur Unggah & Pratinjau Foto Profil secara Instan
+            const photoInput = document.getElementById('photo-upload-input');
+            const triggerUploadBtn = document.getElementById('trigger-upload-btn');
+            const resetPhotoBtn = document.getElementById('reset-photo-btn');
+            const profilePreview = document.getElementById('profile-image-preview');
+            const defaultAvatarSrc = profilePreview.src;
+
+            // Cek jika ada foto yang tersimpan di localStorage browser pengguna
+            try {
+                const savedPhoto = localStorage.getItem('avelia_profile_photo');
+                if (savedPhoto) {
+                    profilePreview.src = savedPhoto;
+                    resetPhotoBtn.classList.remove('hidden');
+                }
+            } catch (e) {
+                // Abaikan jika akses storage dibatasi
+            }
+
+            triggerUploadBtn.addEventListener('click', () => {
+                photoInput.click();
+            });
+
+            photoInput.addEventListener('change', (event) => {
+                const file = event.target.files[0];
+                if (!file) return;
+
+                if (!file.type.startsWith('image/')) {
+                    showToast('Mohon pilih file gambar (JPG, PNG, atau WEBP).');
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    profilePreview.src = e.target.result;
+                    resetPhotoBtn.classList.remove('hidden');
+                    showToast('Foto profil berhasil diperbarui!');
+                    
+                    try {
+                        localStorage.setItem('avelia_profile_photo', e.target.result);
+                    } catch (err) {
+                        // Ukuran file terlalu besar untuk localStorage, tetap tampil di sesi aktif
+                    }
+                };
+                reader.readAsDataURL(file);
+            });
+
+            resetPhotoBtn.addEventListener('click', () => {
+                profilePreview.src = defaultAvatarSrc;
+                photoInput.value = '';
+                resetPhotoBtn.classList.add('hidden');
+                try {
+                    localStorage.removeItem('avelia_profile_photo');
+                } catch (e) {}
+                showToast('Foto dikembalikan ke avatar default.');
+            });
+
+            // 4. Perhitungan Usia Otomatis (Tgl Lahir: 07 Juli 2008)
+            const birthDate = new Date(2008, 6, 7); // Bulan dimulai dari 0 (6 = Juli)
+            const today = new Date();
+            let age = today.getFullYear() - birthDate.getFullYear();
+            const monthDiff = today.getMonth() - birthDate.getMonth();
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+            const usiaEl = document.getElementById('usia-display');
+            if (usiaEl && age > 0) {
+                usiaEl.textContent = age;
+            }
+            document.getElementById('current-year').textContent = today.getFullYear();
+
+            // 5. Form Kontak Interaktif
+            const contactForm = document.getElementById('contact-form');
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const senderName = document.getElementById('sender-name').value.trim();
+                showToast(`Terima kasih ${senderName}! Pesan hangat untuk Avelia telah terkirim.`);
+                contactForm.reset();
+            });
+
+            // 6. Tombol Salin Biodata ke Clipboard
+            const copyProfileBtn = document.getElementById('copy-profile-btn');
+            copyProfileBtn.addEventListener('click', () => {
+                const biodataText = 
+`Profil Pribadi:
+Nama: Avelia Cantica Rahel Makiwawu
+Tempat, Tanggal Lahir: Kotamobagu, 07 Juli 2008
+Alamat: Santana, Kotamobagu Barat`;
+
+                const tempTextArea = document.createElement('textarea');
+                tempTextArea.value = biodataText;
+                document.body.appendChild(tempTextArea);
+                tempTextArea.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('Biodata Avelia berhasil disalin!');
+                } catch (err) {
+                    showToast('Gagal menyalin biodata.');
+                }
+                document.body.removeChild(tempTextArea);
+            });
+        });
+    </script>
+</body>
+</html>
